@@ -1,4 +1,5 @@
 from typing import Tuple
+from Cryptodome.Random import get_random_bytes
 
 class VernamCipher:
     """
@@ -32,6 +33,13 @@ class VernamCipher:
         # TODO: REPLACE WITH YOUR IMPLEMENTATION
         ciphertext = b""
         key = b""
+        length_plaintext_bytes = len(plaintext)
+        key = get_random_bytes(length_plaintext_bytes)
+        ciphertext = bytearray()
+        for i in range(length_plaintext_bytes):
+            ciphertext.append(plaintext[i] ^ key[i])
+        ciphertext = bytes(ciphertext)
+
         return (ciphertext, key)
 
     def decrypt(self,ciphertext: bytes) -> bytes:
@@ -50,6 +58,15 @@ class VernamCipher:
         """
         # TODO: REPLACE WITH YOUR IMPLEMENTATION
         plaintext = b""
+        length_ciphertext_bytes = len(ciphertext)
+        if len(self.key) != len(ciphertext):
+            raise ValueError("key needs to be same length!")
+        else:
+            plaintext = bytearray()
+            for i in range(length_ciphertext_bytes):
+                plaintext.append(ciphertext[i] ^ self.key[i])
+
+        plaintext = bytes(plaintext)
         return plaintext
 
 def main():
